@@ -5,6 +5,8 @@ public:
         int  ans = 0;
         while(x != 0){
             int last = x%10;
+            x/=10;
+            
             if(ans > INT_MAX/10 || (ans== INT_MAX/10 &&  last>7)){
                 return 0;
             }
@@ -14,7 +16,6 @@ public:
             }
             ans = ans*10 + last;
 
-            x/=10;
         }
         
         return ans;
